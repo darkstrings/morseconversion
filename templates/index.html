@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Morse Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../static/css/styles.css">
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<main class="flex-grow-1">
+
+    <header class="d-flex justify-content-center mb-5 mt-1">
+        <h1>Morse Code Converter</h1>
+    </header>
+
+    <div class="container fs-3">
+        <div class="row justify-content-around align-items-start gap-5">
+
+            <!-- ALPHA → MORSE FORM -->
+            <div class="col-12 col-md-5 mb-4 mb-md-0">
+
+                <form method="post" class="d-flex flex-column align-items-center gap-1">
+
+                    {{ alpha_in_form.hidden_tag() }}
+
+                    <div class="mb-3 text-center w-100">
+                        {{ alpha_in_form.alpha_text.label() }}
+                        {{ alpha_in_form.alpha_text(class="form-control") }}
+
+                        <!-- reserved space for errors -->
+                        <div style="height: 1.5rem;">
+                            {% if alpha_in_form.alpha_submit.data %}
+                            {% for error in alpha_in_form.alpha_text.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3 text-center w-100">
+                        {{ alpha_in_form.alpha_submit(class="btn btn-primary w-100") }}
+                    </div>
+
+                    <div class="mb-3 text-center mt-3 w-100">
+                        <label >Converted Morse</label>
+                        <textarea class="form-control" style="height: 70px; font-size: 1.5rem; font-family: monospace;"
+                            readonly>{{ result_code }}</textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- MORSE → ALPHA FORM -->
+            <div class="col-12 col-md-5">
+                <form method="post" class="d-flex flex-column align-items-center gap-1">
+
+                    {{ morse_in_form.hidden_tag() }}
+
+                    <div class="mb-3 text-center w-100">
+                        {{ morse_in_form.morse_code.label() }}
+                        {{ morse_in_form.morse_code(class="form-control", placeholder="3 spaces between 'words'") }}
+
+                        <!-- reserved space for errors -->
+                        <div style="height: 1.5rem;">
+                            {% if morse_in_form.morse_submit.data %}
+                            {% for error in morse_in_form.morse_code.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3 text-center w-100">
+                        {{ morse_in_form.morse_submit(class="btn btn-primary w-100") }}
+                    </div>
+
+                    <div class="mb-3 text-center mt-3 w-100">
+                        <label >Converted Text</label>
+                        <textarea class="form-control" style="height: 70px; font-size: 1.5rem; font-family: monospace;"
+                            readonly>{{ result_text }}</textarea>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+    <footer class="text-light text-center py-3">
+        Background photo by <a
+            href="https://unsplash.com/@heerikhuize?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Matthijs
+            van Heerikhuize</a> on <a
+            href="https://unsplash.com/photos/satellite-illustration-4bp3dFtFSeg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
